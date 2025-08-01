@@ -1,0 +1,153 @@
+:root{
+  --bg:#0f1226;
+  --fg:#e9ecff;
+  --accent:#7c9cff;
+  --accent2:#ff80bf;
+  --accent3:#7dffa7;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background: radial-gradient(1200px 800px at 80% -10%, #1a1f4d 0%, #0f1226 60%),
+              radial-gradient(900px 700px at -10% 120%, #241b36 0%, #0f1226 60%),
+              var(--bg);
+  color:var(--fg);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', Arial, sans-serif;
+}
+
+.wrap{
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+  min-height:100dvh;
+  width:min(1100px, 100%);
+  margin-inline:auto;
+  padding:24px 16px 32px;
+}
+
+.hero{
+  text-align:center;
+  padding:12px 0 8px;
+}
+.title{
+  margin:0 0 4px;
+  font-size:clamp(28px, 6vw, 48px);
+  letter-spacing:0.5px;
+}
+.subtitle{
+  margin:0;
+  opacity:.8;
+  font-size:clamp(13px, 2.4vw, 16px);
+}
+
+.stage{
+  position:relative;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  border-radius:24px;
+  min-height:55vh;
+  background:
+    radial-gradient(600px 400px at 30% 30%, rgba(124,156,255,.10), transparent 70%),
+    radial-gradient(600px 400px at 70% 70%, rgba(255,128,191,.10), transparent 70%),
+    linear-gradient(180deg, rgba(255,255,255,.02), rgba(0,0,0,.05));
+  outline:1px solid rgba(255,255,255,.08);
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.35),
+    inset 0 0 60px rgba(255,255,255,.03);
+}
+
+/* Animated blob */
+.blob{
+  --tx: 50vw;
+  --ty: 50vh;
+  width:min(55vmin, 540px);
+  aspect-ratio:1/1;
+  filter: drop-shadow(0 40px 80px rgba(124,156,255,.25));
+  transform: translate3d(0,0,0);
+  animation: float 9s ease-in-out infinite;
+  position:relative;
+  isolation:isolate;
+}
+
+/* Layered gradients for depth */
+.blob::before,
+.blob::after{
+  content:"";
+  position:absolute; inset:0;
+  border-radius: 60% 40% 50% 50% / 45% 55% 45% 55%;
+  mix-blend-mode: screen;
+}
+.blob::before{
+  background:
+    radial-gradient(60% 60% at 30% 30%, rgba(124,156,255,.85) 0%, rgba(124,156,255,0) 65%),
+    radial-gradient(55% 55% at 70% 70%, rgba(255,128,191,.9) 0%, rgba(255,128,191,0) 65%);
+  filter: blur(4px) saturate(1.15);
+}
+.blob::after{
+  background:
+    radial-gradient(45% 45% at 50% 50%, rgba(125,255,167,.75) 0%, rgba(125,255,167,0) 70%),
+    radial-gradient(70% 70% at 65% 35%, rgba(124,156,255,.4) 0%, rgba(124,156,255,0) 70%);
+  filter: blur(10px);
+}
+
+/* Organic wobble using clip-path morph */
+@keyframes float{
+  0%{
+    transform: translate3d(0,0,0) scale(1);
+    clip-path: polygon(50% 0%, 75% 10%, 95% 35%, 85% 65%, 60% 90%, 35% 95%, 10% 75%, 5% 45%, 20% 20%);
+  }
+  25%{
+    transform: translate3d(0, -6px, 0) scale(1.02);
+    clip-path: polygon(52% 2%, 78% 14%, 95% 38%, 80% 68%, 55% 92%, 30% 92%, 12% 70%, 10% 42%, 22% 18%);
+  }
+  50%{
+    transform: translate3d(0, 0, 0) scale(0.995);
+    clip-path: polygon(50% 4%, 74% 10%, 96% 34%, 86% 66%, 63% 92%, 36% 96%, 8% 76%, 6% 48%, 18% 22%);
+  }
+  75%{
+    transform: translate3d(0, 6px, 0) scale(1.015);
+    clip-path: polygon(48% 2%, 72% 12%, 94% 36%, 84% 64%, 60% 90%, 38% 94%, 12% 76%, 8% 46%, 20% 20%);
+  }
+  100%{
+    transform: translate3d(0,0,0) scale(1);
+    clip-path: polygon(50% 0%, 75% 10%, 95% 35%, 85% 65%, 60% 90%, 35% 95%, 10% 75%, 5% 45%, 20% 20%);
+  }
+}
+
+/* Pointer-following parallax (from inline script setting CSS vars) */
+.stage .blob{
+  transition: filter .2s ease;
+}
+.stage:hover .blob{
+  filter: drop-shadow(0 50px 100px rgba(124,156,255,.32));
+}
+.stage::after{
+  content:"";
+  position:absolute; inset:0;
+  pointer-events:none;
+  background: radial-gradient(800px 500px at var(--mx, 50%) var(--my, 50%), rgba(124,156,255,.07), transparent 60%);
+  transition: background .12s ease;
+}
+
+/* Footer */
+.foot{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  padding-top:18px;
+}
+.pill{
+  display:inline-block;
+  padding:8px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.06);
+  color:var(--fg);
+  text-decoration:none;
+  font-size:14px;
+  border:1px solid rgba(255,255,255,.12);
+}
+.pill:hover{
+  background:rgba(255,255,255,.12);
+}

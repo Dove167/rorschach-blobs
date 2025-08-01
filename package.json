@@ -1,0 +1,30 @@
+{
+  "name": "horizonts",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsx watch server.ts",
+    "start": "tsx server.ts",
+    "demo:cli": "tsx main.ts 10 5 2 3",
+    "typecheck": "tsc --noEmit",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@types/ejs": "^3.1.5",
+    "@types/express": "^5.0.3",
+    "esbuild": "^0.25.8",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "@types/three": "^0.178.1",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "pixi.js": "^8.11.0",
+    "three": "^0.179.0"
+  }
+}
